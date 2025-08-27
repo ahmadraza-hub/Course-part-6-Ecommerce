@@ -1,0 +1,222 @@
+
+<!-- {% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>E-commerce</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <h1><a href="/">My E-Commerce</a></h1>
+        <div class="cart-icon">
+            <a href="{% url 'cart' %}">🛒 Cart ({{ cart_count|default:0 }})</a>
+        </div>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html> -->
+
+
+
+
+
+
+<!-- {% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+<h2>Your Cart</h2>
+{% if products %}
+<table>
+    <tr>
+        <th>Product</th>
+        <th>Qty</th>
+        <th>Subtotal</th>
+    </tr>
+    {% for item in products %}
+    <tr>
+        <td>{{ item.product.name }}</td>
+        <td>{{ item.qty }}</td>
+        <td>${{ item.subtotal }}</td>
+    </tr>
+    {% endfor %}
+</table>
+<h3>Total: ${{ total }}</h3>
+<a href="{% url 'checkout' %}" class="btn">Proceed to Checkout</a>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+<h2>Checkout</h2>
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <h3>Order Summary</h3>
+    <ul>
+        {% for item in products %}
+            <li>{{ item.product.name }} x {{ item.qty }} = ${{ item.subtotal }}</li>
+        {% endfor %}
+    </ul>
+    <h3>Total: ${{ total }}</h3>
+    <button type="submit" class="btn">Place Order</button>
+</form>
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+<h2>Products</h2>
+<div class="products">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>{{ product.description|truncatewords:15 }}</p>
+        <p><strong>${{ product.price }}</strong></p>
+        <a href="{% url 'product_detail' product.pk %}">View Details</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends "shop/base.html" %}
+
+{% load static %}
+{% block content %}
+<h2>Thank You {{ order.name }}!</h2>
+<p>Your order has been placed successfully.</p>
+<p><strong>Total Paid:</strong> ${{ order.total }}</p>
+<p>We will deliver your order to: {{ order.address }}, {{ order.city }}</p>
+<a href="/" class="btn">Continue Shopping</a>
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- {% extends "shop/base.html" %}
+{% load static %}
+{% block content %}
+<div class="product-detail">
+    <img src="{{ product.image.url }}" alt="{{ product.name }}">
+    <h2>{{ product.name }}</h2>
+    <p>{{ product.description }}</p>
+    <p><strong>Price: ${{ product.price }}</strong></p>
+    <a href="{% url 'add_to_cart' product.pk %}" class="btn">Add to Cart</a>
+
+    <h3>Reviews</h3>
+    {% for review in product.reviews.all %}
+        <p><b>{{ review.name }}</b>: {{ review.review }}</p>
+    {% empty %}
+        <p>No reviews yet.</p>
+    {% endfor %}
+</div>
+{% endblock %} -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+{% extends "base.html" %}
+
+{% block title %}Checkout{% endblock %}
+
+{% block content %}
+<h2>Checkout</h2>
+
+{% if products %}
+<table class="table">
+    <thead>
+        <tr>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in products %}
+        <tr>
+            <td>{{ item.product.name }}</td>
+            <td>${{ item.product.price }}</td>
+            <td>{{ item.qty }}</td>   <!-- ✅ Quantity shown -->
+            <td>${{ item.subtotal }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h4>Total: ${{ total }}</h4>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit" class="btn btn-primary">Place Order</button>
+</form>
+{% else %}
+<p>Your cart is empty.</p>
+{% endif %}
+{% endblock %}
